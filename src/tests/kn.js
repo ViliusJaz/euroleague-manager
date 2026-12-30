@@ -1,0 +1,9 @@
+load('tw.js');W.newWorld(DATA,'E-ZAL');const av=a=>a.reduce((x,y)=>x+y,0)/a.length;const teams=()=>Object.values(W.S.t).filter(t=>t.lg==='E');
+const snap=l=>{const R=teams();const f=R.map(t=>av(['pnr','stag','cut','drv','help','trans',W.mainCov(t.tac)].map(k=>t.fam[k]))),e=R.map(t=>{const z=W.famT(t);return av(['pnr','stag','cut','drv','help','trans',W.mainCov(t.tac)].map(k=>z[k]))}),k=R.map(t=>av(W.roster(t.id).slice(0,10).map(p=>W.knowOf(p,t)))),b=R.map(t=>av(W.roster(t.id).map(p=>W.beliefOf(p,t))));const m=W.me(),mk=av(W.roster(m.id).map(p=>W.knowOf(p,m)));print(l,W.S.day,'fam',av(f).toFixed(0),'eff',av(e).toFixed(0),Math.min(...e).toFixed(0)+'-'+Math.max(...e).toFixed(0),'know',av(k).toFixed(0),'belief',av(b).toFixed(0),'mine know',mk.toFixed(0),'mine fam/eff',W.S.t[m.id].fam.pnr.toFixed(0),W.famT(m).pnr.toFixed(0))};
+snap('start');const V=W.roster('E-ZAL').find(p=>p.l==='Valanciunas');print('Val',V.sk,['drop','step','hedge','switch','post','pnr'].map(k=>k+' '+W.canDo(V,k,W.lvlOf(W.me())).toFixed(0)).join(', '));
+const nw=[];const err={};
+for(let i=0;i<330;i++){const S=W.S;if(S.stop==='draft')W.draftAuto(false);S.stop=null;S.ask=null;S.fired=false;
+ if(S.day===20){const fr=Object.values(S.p).filter(p=>p.tm&&W.T(p.tm).lg==='U').sort((a,b)=>b.ov-a.ov);for(const[t,p]of[['E-ZAL',fr[0]],['E-RED',fr[1]],['E-PAN',fr.sort((a,b)=>b.a[18]-a.a[18])[0]],['E-MAD',fr[fr.length-9]]]){W.joinEU(p,W.T(t),500,2);nw.push([p,t]);print('new',p.l,p.ov,'iq',p.a[18].toFixed(0),t,'starts',W.knowOf(p,W.T(t)).toFixed(0),'weeks',W.weeksTo(p,W.T(t)))}}
+ try{W.agmFix(1);W.playDay()}catch(e){const k=String(e)+(e.stack||'').split('\n').slice(0,3).join('<');err[k]=(err[k]||0)+1}
+ if([-30,0,30,60,100,150,200,270].includes(W.S.day)){snap('');if(nw.length)print('   ',nw.map(([p,t])=>p.l+' '+(p.tm===t?p.sk.toFixed(0):'left')).join(', '))}}
+snap('end');print(JSON.stringify(err).slice(0,700));

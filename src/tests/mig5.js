@@ -1,0 +1,8 @@
+load('tw.js');const day=+(arguments[0]||60);const D2=JSON.parse(read('../v2.2/src/data.json'));
+// a career as version 2.2 would have saved it: no new leagues
+const F={...DATA,teams:D2.teams,players:D2.players,coaches:D2.coaches};W.newWorld(F,arguments[1]||'E-ZAL');const s=W.S;for(const l in W.LG)if(!s.t[Object.keys(s.t).find(i=>s.t[i].d===l||s.t[i].lg===l)])delete s.tb[l];
+for(const k of['v5','mv','ret','agm','apl'])delete s[k];s.mv=[];while(s.day<day){s.stop=null;s.ask=null;s.fired=false;W.playDay()}for(const k of['mv','ret'])delete s[k];
+const S2=JSON.parse(JSON.stringify(s));W.setS(S2);W.prepReset();const a=[Object.keys(S2.t).length,Object.keys(S2.p).length];const mine=W.roster(S2.my).map(p=>p.id).join();W.migrate5();print('teams',a[0],'->',Object.keys(S2.t).length,'players',a[1],'->',Object.keys(S2.p).length,'my roster kept',mine===W.roster(S2.my).map(p=>p.id).join());
+const nm={};let dup=0;for(const p of Object.values(S2.p)){const k=W.pn(p)+p.b.slice(0,4);if(nm[k])dup++;nm[k]=1}print('same name and birth year',dup,'small squads',Object.values(S2.t).filter(t=>W.roster(t.id).length<9).map(t=>t.sh+W.roster(t.id).length).join(','));
+const err={};for(let i=0;i<400;i++){const q=W.S;if(q.stop==='draft')W.draftAuto(false);q.stop=null;q.ask=null;q.fired=false;try{W.agmFix(1);W.playDay()}catch(e){const k=String(e)+(e.stack||'').split('\n').slice(0,4).join('<');err[k]=(err[k]||0)+1}if(q.day===275)for(const l of['PLK','CBA','BAL','MEX','AD2','ACB','E'])print(l,q.sched.filter(g=>g.lg===l&&g.s).length,q.po[l]&&q.po[l].champ?W.T(q.po[l].champ).sh:'no champion')}
+print(JSON.stringify(err).slice(0,900),W.S.day,W.S.season)

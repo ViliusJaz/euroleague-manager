@@ -1,0 +1,3 @@
+load('tw.js');const D2=JSON.parse(read('../data_v21.json'));W.newWorld(DATA,'E-ZAL');const S=W.S;const n0=Object.keys(S.p).length;for(const a of D2.players)if(!S.p[a[0]]&&a[0]!=='x'){S.p[a[0]]=JSON.parse(JSON.stringify(S.p.E003469));S.p[a[0]].id=a[0]}
+for(const p of Object.values(S.p)){delete p.pk;const a=D2.players.find(x=>x[0]===p.id);if(a){p.ct='';delete p.x.ne;delete p.x.hg}}for(const k of['v4','sit','fe','wl','rl','fl','ult','cap'])delete S[k];for(const t of Object.values(S.t)){delete t.fp;delete t.tens}
+print(n0,Object.keys(S.p).length);W.migrate4();print(Object.keys(S.p).length,Object.values(S.p).filter(p=>!p.ct).length,S.p.E003469.ct,S.wl);for(let i=0;i<90;i++){S.stop=null;S.ask=null;W.playDay()}print('ok',S.day)

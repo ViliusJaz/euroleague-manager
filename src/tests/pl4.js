@@ -1,0 +1,10 @@
+load('tw.js');W.newWorld(DATA,'E-ZAL');const S=W.S;for(let i=0;i<20;i++){S.stop=null;S.ask=null;S.fired=false;W.playDay()}
+const E=Object.values(S.t).filter(t=>t.lg==='E'),en=E.flatMap(t=>W.roster(t.id).sort((a,b)=>b.ov-a.ov).slice(0,6).map(p=>p.en)).sort((a,b)=>a-b);print('EL star energy p10,50,90',en[Math.floor(en.length*.1)].toFixed(0),en[Math.floor(en.length*.5)].toFixed(0),en[Math.floor(en.length*.9)].toFixed(0));
+const D=Object.values(S.t).filter(t=>t.lg==='D'),e2=D.flatMap(t=>W.roster(t.id).sort((a,b)=>b.ov-a.ov).slice(0,6).map(p=>p.en)).sort((a,b)=>a-b);print('dom',e2[Math.floor(e2.length*.1)].toFixed(0),e2[Math.floor(e2.length*.5)].toFixed(0));
+// value of the plan: A with plan vs B without, and coverage switch-all opponents
+const R=a=>a[Math.floor(Math.random()*a.length)];const pool=Object.values(S.t).filter(t=>t.lg!=='G'&&t.id!==S.my);
+const play=(a,b,ta,tb)=>{const A=W.side(a,null),B=W.side(b,null);A.tac=ta;B.tac=tb;const G=new W.Game(A,B,{nba:a.lg==='N',neutral:1,hca:0,riv:0});G.run();return G};
+const exp=(nm,f,N=6000)=>{let d=0,d2=0,n=0,mx={};for(let i=0;i<N;i++){const a=R(pool),b=R(pool.filter(t=>t!==a&&(t.lg==='N')===(a.lg==='N')&&Math.abs(W.topOv(t)-W.topOv(a))<4));if(!b)continue;const x=f(a,b);d+=x;d2+=x*x;n++}print(nm,(d/n).toFixed(2),'+-',(Math.sqrt(d2/n)/Math.sqrt(n)).toFixed(2))};
+const g=(a,b)=>({id:Math.random(),h:a.id,a:b.id,lg:'X'});
+exp('plan vs no plan',(a,b)=>{const G=play(a,b,W.mkPlan(a,b,g(a,b)),b.tac);return G.s[0].score-G.s[1].score});let n1=0,n2=0,dc={};for(let i=0;i<3000;i++){const a=R(pool),b=R(pool);const z=W.mkPlan(a,b,g(a,b));if(JSON.stringify(z.pr)!==JSON.stringify(a.tac.pr))n1++;const m=W.mainCov(z);dc[m]=(dc[m]||0)+1}print('coverage changed',n1/3000,JSON.stringify(dc));for(let i=0;i<4;i++){const a=R(E),b=R(E);if(a!==b)print(a.sh,'v',b.sh,JSON.stringify(W.mkPlan(a,b,g(a,b)).say))}
+const G0=S.sched.find(x=>!x.s&&(x.h===S.my||x.a===S.my));const t0=preciseTime();const L=W.testPlans(W.me(),W.T(G0.h===S.my?G0.a:G0.h),G0);print(L.map(x=>`${x.k} ${x.m.toFixed(1)} est ${x.e.toFixed(1)} n${x.n}`).join(' | '),((preciseTime()-t0)*1000).toFixed(0)+'ms');

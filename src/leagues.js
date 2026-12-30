@@ -1,0 +1,13 @@
+/* ===== The leagues of the world: names, flags, calendars, how many foreign players a club may use ===== */
+const ISO2={AFR:'',ALB:'AL',ALG:'DZ',ANG:'AO',ARG:'AR',ARM:'AM',AUS:'AU',AUT:'AT',AZE:'AZ',BAH:'BS',BEL:'BE',BEN:'BJ',BIH:'BA',BLR:'BY',BRA:'BR',BUL:'BG',CAN:'CA',CGO:'CG',CHI:'CL',CHN:'CN',CIV:'CI',CMR:'CM',COD:'CD',COL:'CO',CPV:'CV',CRO:'HR',CUB:'CU',CYP:'CY',CZE:'CZ',DEN:'DK',DOM:'DO',ECU:'EC',EGY:'EG',ESP:'ES',EST:'EE',FIN:'FI',FRA:'FR',GAB:'GA',GBR:'GB',GEO:'GE',GER:'DE',GHA:'GH',GRE:'GR',GUI:'GN',HAI:'HT',HUN:'HU',INA:'ID',IRL:'IE',IRI:'IR',ISL:'IS',ISR:'IL',ITA:'IT',JAM:'JM',JOR:'JO',JPN:'JP',KEN:'KE',KOR:'KR',KOS:'XK',LAT:'LV',LBA:'LY',LBN:'LB',LTU:'LT',LUX:'LU',MAR:'MA',MEX:'MX',MKD:'MK',MLI:'ML',MNE:'ME',NED:'NL',NGR:'NG',NOR:'NO',NZL:'NZ',PAN:'PA',PAR:'PY',PER:'PE',PHI:'PH',POL:'PL',POR:'PT',PUR:'PR',ROU:'RO',RSA:'ZA',RUS:'RU',RWA:'RW',SEN:'SN',SLO:'SI',SRB:'RS',SUD:'SD',SSD:'SS',SUI:'CH',SVK:'SK',SWE:'SE',TAN:'TZ',TPE:'TW',TUN:'TN',TUR:'TR',UAE:'AE',UGA:'UG',UKR:'UA',URU:'UY',USA:'US',VEN:'VE'};
+const flagOf=c=>{const k=ISO2[c];return k?String.fromCodePoint(...[...k].map(x=>127397+x.charCodeAt(0))):c==='AFR'?'🌍':c==='EU'?'🇪🇺':''};
+/* n name, s short name, ct home country, fl more than one flag, rg market region, f foreigners per game (approximate), imp import places, leg how often everybody meets, win first and last day of the regular season (day 0 = 28 September) */
+const NEWL={
+ PLK:{n:'Polish PLK',s:'PLK',ct:'POL',f:7},HNB:{n:'Hungarian NB I/A',s:'NB I',ct:'HUN',f:6},CZE:{n:'Czech NBL',s:'CZ NBL',ct:'CZE',f:5,leg:4},BNX:{n:'BNXT League',s:'BNXT',ct:'BEL',fl:['BEL','NED'],loc:['BEL','NED','LUX'],f:8},LEB:{n:'Latvian-Estonian League',s:'LEBL',ct:'LAT',fl:['LAT','EST'],loc:['LAT','EST'],f:6},
+ CRL:{n:'Croatian HT Premijer liga',s:'HTPL',ct:'CRO',f:4,leg:3},KLS:{n:'Serbian KLS',s:'KLS',ct:'SRB',f:4},FIN:{n:'Finnish Korisliiga',s:'KORIS',ct:'FIN',f:5,leg:3},SBL:{n:'Swedish Basketligan',s:'SBL',ct:'SWE',f:5,leg:3},SLB:{n:'Super League Basketball',s:'SLB',ct:'GBR',f:9,leg:3},LPB:{n:'Portuguese Liga Betclic',s:'LPB',ct:'POR',f:6},
+ AD2:{n:'Spanish Primera FEB',s:'1 FEB',ct:'ESP',f:9,low:1},IT2:{n:'Italian Serie A2',s:'A2',ct:'ITA',f:5,low:1},NKL:{n:'Lithuanian NKL',s:'NKL',ct:'LTU',f:4,low:1},
+ CBA:{n:'Chinese CBA',s:'CBA',ct:'CHN',rg:'ASIA',imp:4,leg:2},
+ CEB:{n:'Canadian CEBL',s:'CEBL',ct:'CAN',rg:'CAN',imp:5,win:[206,242]},
+ NBB:{n:'Brazilian NBB',s:'NBB',ct:'BRA',rg:'LATAM',imp:4,leg:3},LNA:{n:'Argentine Liga Nacional',s:'LNB AR',ct:'ARG',rg:'LATAM',imp:4}};
+/* second divisions: [top league, second league, how many clubs change places every summer] */
+const LADDER=[['ACB','AD2',2],['LBA','IT2',2],['LKL','NKL',1]];

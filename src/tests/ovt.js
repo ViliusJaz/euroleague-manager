@@ -1,0 +1,2 @@
+load('tw.js');W.newWorld(DATA,'E-ZAL');const q=()=>{const g={};for(const p of Object.values(W.S.p))if(p.tm){const t=W.T(p.tm),k=t.lg==='D'?'D':t.lg;(g[k]=g[k]||[]).push([p.ov,p.sal])}return Object.entries(g).map(([k,L])=>{L.sort((a,b)=>b[0]-a[0]);const n=L.length;return k+' '+[0,.02,.1,.5].map(f=>L[Math.floor(n*f)].join('/')).join(' ')}).join(' | ')};print(W.S.season,q());
+for(let i=0;i<365*3;i++){const S=W.S;if(S.stop==='draft')W.draftAuto(false);S.stop=null;S.ask=null;S.fired=false;W.agmFix(1);W.playDay();if(W.S.day===50)print(W.S.season,q())}

@@ -1,0 +1,7 @@
+const Y=+(arguments[1]||2);load(arguments[0]==='old'?'tw0.js':'tw.js');W.newWorld(DATA,'E-ZAL');
+const FQ2={},fp=(p,tac)=>{const c=W.mainCov(tac),k=tac.sys+c+p.pos;let a=FQ2[k];if(!a)a=FQ2[k]=Object.values(W.S.p).filter(q=>q.pos===p.pos&&q.tm&&!q.x.sc).map(q=>W.fitOf(q,tac)).sort((x,y)=>x-y);const v=W.fitOf(p,tac);return a.filter(x=>x<v).length/a.length*100};
+const F={},pre={},cnt={},err={};let seen=0,mx=[0,99];
+for(let i=0;i<365*Y;i++){const s=W.S;if(s.stop==='draft')W.draftAuto(false);s.stop=null;s.ask=null;s.fired=false;const n0=s.mv[0];try{W.agmFix(1);W.playDay()}catch(e){const k=String(e)+(e.stack||'').split('\n').slice(0,4).join('<');err[k]=(err[k]||0)+1}
+ for(const m of W.S.mv){if(m===n0)break;const ph=m[0]===2026&&m[1]<0?'pre':m[0]===2026&&m[1]<21?'0-20':String(m[0]);const k=ph+' '+m[2];cnt[k]=(cnt[k]||0)+1;const p=W.S.p[m[3]],t=W.T(m[8]);if(p&&t&&t.id!==W.S.my&&t.tac&&['sign','buy','loan','trade'].includes(m[2])){const z=(W.isN(t)?'NBA ':'EU ')+m[2];(F[z]=F[z]||[]).push(fp(p,t.tac))}}
+ if([-1,100,270].includes(W.S.day)){const r=Object.values(W.S.t).map(t=>W.roster(t.id).length);print(W.S.season,W.S.day,'squads',Math.min(...r),'-',Math.max(...r),'under 11:',r.filter(x=>x<11).length,'over 18',r.filter(x=>x>18).length)}}
+for(const k of Object.keys(cnt).sort())print(k,cnt[k]);for(const k in F){const a=F[k].sort((x,y)=>x-y);print(k,a.length,'median fit rank',a[a.length>>1].toFixed(0),'below 40:',(a.filter(x=>x<40).length/a.length*100).toFixed(0)+'%')}print(JSON.stringify(err).slice(0,900))

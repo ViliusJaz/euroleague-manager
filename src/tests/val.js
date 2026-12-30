@@ -1,0 +1,2 @@
+load('ab.js');const N=4000;for(const t of Object.values(W.S.t)){for(const k in t.fam)t.fam[k]=66;for(const p of W.roster(t.id)){W.knowOf(p,t);p.sk=84}}
+const t=W.T('E-ZAL');for(const c of['drop','step','switch'])for(const v of[50,90]){t.fam[c]=v;const r=games('E-ZAL','E-PAN',H=>{for(const k in H.tac.pr)H.tac.pr[k]=c;const V=H.ps.find(p=>p.l==='Valanciunas');H.rot=W.autoRotation(H.ps,H.tac);for(const i in H.rot.mins)if(i!==String(V.id)&&H.ps.find(p=>p.id==i).pos==='C')H.rot.mins[i]=5;H.rot.mins[V.id]=35},N);print('Val 35 min',c,'trained',v,r[0].toFixed(1));t.fam[c]=66}

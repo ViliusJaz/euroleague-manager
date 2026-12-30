@@ -1,0 +1,3 @@
+load('tw.js');W.newWorld(DATA,'E-RED');const E={},s=arguments[0]?+arguments[0]:0;for(let i=0;i<s;i++){const S=W.S;S.stop=null;S.ask=null;S.fired=false;W.playDay()}
+let n=0,noC=0,b=[],bi=0;for(const q of Object.values(W.S.t)){if(!['E','N','U'].includes(q.lg))continue;const r=W.roster(q.id).filter(p=>!p.inj&&!p.away);if(r.length<10)continue;n++;const a=W.autoRotation(r,q.tac);if(!a.start.some(i=>W.P(i).pos==='C'))noC++;for(const p of r.slice().sort((x,y)=>y.ov-x.ov).slice(0,2))if(!a.start.includes(p.id)){const lo=Math.min(...a.start.map(i=>W.P(i).ov));b.push(`${q.sh} ${p.l}${p.ov}${p.pos} (weakest starter ${lo})`)}}
+print('day',W.S.day,'teams',n,'no C',noC,'healthy top-2 benched',b.length,b.join(', '));
